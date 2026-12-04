@@ -50,5 +50,4 @@ func dlSpotifyAudio(trackID, cdnURL string) (string, error) {
 		return "", err
 	}
 
-	return value.(string), nil
-}
+	return value.(string)
