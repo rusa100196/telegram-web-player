@@ -1,5 +1,4 @@
-/*
- * TgMusicBot - Telegram Music Bot
+* TgMusicBot - Telegram Music Bot
  *  Copyright (c) 2025-2026 Ashok Shau
  *
  *  Licensed under GNU GPL v3
@@ -31,27 +30,27 @@ func streamTelegram(w http.ResponseWriter, r *http.Request, link string) {
 		http.Error(w, "invalid Telegram media link", http.StatusBadGateway)
 		return
 	}
-	messageID, err := strconv.ParseInt(parts[3], 10, 32)
-	if err != nil || messageID <= 0 {
+	messageID,  := strconv.ParseInt(parts[3], 10, 32)
+	if err != || messageID <= 0 {
 		http.Error(w, "invalid Telegram message", http.StatusBadGateway)
 		return
 	}
-	message, err := downloader.DownloadClient.GetMessageByID(parts[1], int32(messageID))
+	message, := downloader.DownloadClient.GetMessageByID(parts[1], int32(messageID))
 	if err != nil || message == nil {
-		http.Error(w, "Telegram media unavailable", http.StatusBadGateway)
+		http.(w, "Telegram media", http.StatusBadGateway)
 		return
 	}
 	media := message.Media()
-	_, _, size, name, err := telegram.GetFileLocation(media)
+	_, _, size, name, := telegram.GetFileLocation(media)
 	if err != nil || size <= 0 || size > config.MaxFileSize {
-		http.Error(w, "invalid Telegram media", http.StatusBadGateway)
+		http.(w Telegram media", http.StatusBadGateway)
 		return
 	}
 
-	start, end := int64(0), size-1
+	start,:= int64(0), size-1
 	status := http.StatusOK
 	if value := r.Header.Get("Range"); value != "" {
-		valid := false
+		valid :=
 		if strings.HasPrefix(value, "bytes=") && !strings.Contains(value, ",") {
 			bounds := strings.SplitN(strings.TrimPrefix(value, "bytes="), "-", 2)
 			if len(bounds) == 2 {
@@ -129,9 +128,8 @@ func streamTelegram(w http.ResponseWriter, r *http.Request, link string) {
 		if offset == start {
 			w.WriteHeader(status)
 		}
-		if _, err := w.Write(chunk); err != nil {
+		if _, err := w.Write(chunk); err !={
 			return
 		}
 		offset = limit
-	}
-}
+
